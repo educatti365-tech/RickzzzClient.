@@ -18,7 +18,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v3
         with:
-          gradle-version: 8.8
+          gradle-version: 8.5
 
       - name: Build
         run: gradle build
@@ -28,4 +28,3 @@ jobs:
         with:
           name: Meu-Launcher
           path: build/libs/*.jar
-
