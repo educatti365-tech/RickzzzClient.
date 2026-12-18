@@ -1,5 +1,5 @@
 
-name: Gerar o mod (.jar)
+name: Gerar RickzinClientt (.jar)
 
 on:
   push:
@@ -8,6 +8,10 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: rickzzclientt
 
     steps:
       - name: Baixar projeto
@@ -22,15 +26,14 @@ jobs:
       - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v3
         with:
-          gradle-version: 8.8
+          gradle-version: 8.5
 
-      - name: Compilar projeto
+      - name: Compilar RickzinClientt
         run: gradle build
 
-      - name: Enviar arquivo JAR
+      - name: Enviar JAR
         uses: actions/upload-artifact@v4
         with:
-          name: Meu-Launcher
-          path: |
-            **/build/libs/*.jar
+          name: RickzinClientt
+          path: rickzzclientt/build/libs/*.jar
           if-no-files-found: error
