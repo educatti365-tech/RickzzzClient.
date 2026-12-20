@@ -1,5 +1,5 @@
 
-name: Gerar RickzinClientt (.jar)
+name: Gerar RickzzzClient (.jar)
 
 on:
   push:
@@ -11,13 +11,13 @@ jobs:
 
     defaults:
       run:
-        working-directory: rickzzclientt
+        working-directory: RickzzzClient-1.20.1-fabricW/rickzzzclientW
 
     steps:
-      - name: Baixar projeto
+      - name: Baixar arquivos
         uses: actions/checkout@v4
 
-      - name: Instalar Java
+      - name: Configurar Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -28,12 +28,12 @@ jobs:
         with:
           gradle-version: 8.8
 
-      - name: Compilar RickzinClientt
+      - name: Compilar RickzzzClient
         run: gradle build
 
       - name: Enviar JAR
         uses: actions/upload-artifact@v4
         with:
-          name: RickzinClientt
-          path: rickzzclientt/build/libs/*.jar
+          name: RickzzzClient
+          path: RickzzzClient-1.20.1-fabricW/rickzzzclientW/build/libs/*.jar
           if-no-files-found: error
