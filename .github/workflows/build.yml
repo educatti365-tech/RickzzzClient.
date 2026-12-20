@@ -9,10 +9,6 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
-    defaults:
-      run:
-        working-directory: RickzzzClient-1.20.1-fabricW/rickzzzclientW
-
     steps:
       - name: Baixar arquivos
         uses: actions/checkout@v4
@@ -29,11 +25,13 @@ jobs:
           gradle-version: 8.8
 
       - name: Compilar RickzzzClient
-        run: gradle build
+        run: |
+          cd "RickzzClient-1.20.1-fabricW/rickzzclientW"
+          gradle build
 
       - name: Enviar JAR
         uses: actions/upload-artifact@v4
         with:
           name: RickzzzClient
-          path: RickzzzClient-1.20.1-fabricW/rickzzzclientW/build/libs/*.jar
+          path: RickzzClient-1.20.1-fabricW/rickzzclientW/build/libs/*.jar
           if-no-files-found: error
